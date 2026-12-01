@@ -1,0 +1,33 @@
+import omni.kit.commands
+from pxr import Sdf, Gf
+
+name = "Carpet_Material"
+looks_path = "/World/Looks"
+material_path = f"{looks_path}/{name}"
+
+omni.kit.commands.execute(
+	"CreateAndBindMdlMaterialFromLibrary",
+	mdl_name = "OmniPBR.mdl",
+	mtl_name = "OmniPBR",
+	prim_name = name,
+	mtl_path = looks_path,
+	select_new_prim = True
+)
+
+properties = {
+	"diffuse_color_constant": Gf.Vec3f(0.18, 0.17, 0.14),
+	"reflection_roughness_constant": 1.0,
+	"metallic_constant": 0.0,
+	"enable_emmision": False
+}
+
+shader_path = f"{material_path}/Shader"
+for prop_name, prop_value in properties.items():
+	omni.kit.commands.execute(
+		"ChangeProperty",
+		prop_path = f"{shader_path}.inputs:{prop_name}",
+		value = prop_value,
+		prev = None
+	)
+	
+print(f"Success: {material_path}")
